@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ToDo2.SignupPage">
+    <ScrollView>
+        <VerticalStackLayout Padding="40" Spacing="12" VerticalOptions="Center">
+            <!--Logo-->
+            <Image Source="cat2.png"
+                   HeightRequest="280"
+                   WidthRequest="320"
+                   HorizontalOptions="Center"
+                   Margin="0,10,0,10"/>
+            <!--Name-->
+            <Border Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 6">
+                <Entry Placeholder="User name"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="black"
+                       BackgroundColor="white"
+                       Margin="10,0"></Entry>
+            </Border>
+            <!--Email-->
+            <Border Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 6">
+                <Entry Placeholder="Email address"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="Black"
+                       BackgroundColor="white"
+                       MinimumHeightRequest="50"
+                       Margin="10,0"></Entry>
+            </Border>
+            <!--Password-->
+            <Border Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 6">
+                <Entry Placeholder="Password"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="black"
+                       IsPassword="true"
+                       BackgroundColor="white"
+                       MinimumHeightRequest="50"
+                       Margin="10,0"></Entry>
+            </Border>
+            <!--Confirm Password-->
+            <Border Stroke="#CCCCCC"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 6">
+                <Entry Placeholder="Confirm password"
+                       PlaceholderColor="#AAAAAA"
+                       TextColor="black"
+                       IsPassword="true"
+                       BackgroundColor="white"
+                       Margin="10,0"></Entry>
+            </Border>
+            
+            <!--Sign Up Button-->
+            <Button Text="Sign up"
+                    BackgroundColor="#c16149"
+                    TextColor="#e9d5a0"
+                    CornerRadius="6"
+                    HeightRequest="50"
+                    FontSize="16"
+                    Margin="0,8,0,0"
+                    Clicked="OnSignUpClicked"></Button>
+            
+            <!--Sign In Button-->
+            <Button Text="Sign in"
+                    BackgroundColor="#c16149"
+                    TextColor="#e9d5a0"
+                    Opacity="0.6"
+                    CornerRadius="6"
+                    HeightRequest="50"
+                    FontSize="16"
+                    Clicked="OnSignInClicked"></Button>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
