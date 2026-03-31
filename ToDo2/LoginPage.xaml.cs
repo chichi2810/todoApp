@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System;
+using Microsoft.Maui.Controls;
 
 namespace ToDo2;
 
@@ -13,13 +10,28 @@ public partial class LoginPage : ContentPage
         InitializeComponent();
     }
 
-    private async void OnSignUpClicked(Object sender, EventArgs e)
+    private async void OnSignUpClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync(nameof(SignupPage));
+        try
+        {
+            // Navigate to SignupPage using absolute routing
+            await Shell.Current.GoToAsync("//SignupPage");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Navigation Error", ex.Message, "OK");
+        }
     }
 
-    private async void OnSignInCLicked(object sender, EventArgs e)
+    private async void OnSignInClicked(object sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("//MainApp");
+        try
+        {
+            await Shell.Current.GoToAsync("//MainTabs");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlertAsync("Navigation Error", ex.Message, "OK");
+        }
     }
 }

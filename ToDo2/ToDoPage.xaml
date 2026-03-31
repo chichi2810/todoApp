@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:ToDo2.Models"
+             xmlns:conv="clr-namespace:ToDo2.Converters"
+             x:Class="ToDo2.ToDoPage"
+             BackgroundColor="#F7F3FF"
+             Title="My Tasks">
+
+    <ContentPage.Resources>
+        <conv:StringNotEmptyConverter x:Key="StringNotEmpty" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*" Padding="0">
+        
+        <!-- MAIN TASK LIST -->
+        <Grid Grid.Row="0" Padding="16,12">
+            <!-- EMPTY STATE -->
+            <VerticalStackLayout x:Name="EmptyLabel"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Start"
+                                 Margin="0,28"
+                                 Spacing="6"
+                                 IsVisible="True">
+                <Label Text="( )"
+                       FontSize="28"
+                       HorizontalOptions="Center"
+                       TextColor="#C9A9FF"/>
+                <Label Text="No tasks yet - click the plus button!"
+                       TextColor="#BDB0DE"
+                       FontSize="14"
+                       FontFamily="Georgia"
+                       HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+
+            <!-- TASK LIST -->
+            <CollectionView
+                x:Name="TasksCollection"
+                HorizontalOptions="Fill"
+                VerticalOptions="FillAndExpand"
+                SelectionMode="None"
+                Margin="0,0,0,0"
+                IsVisible="False">
+
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+                </CollectionView.ItemsLayout>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:TodoItem">
+                        <Border BackgroundColor="White"
+                                Padding="14,12"
+                                StrokeThickness="0"
+                                Stroke="Transparent"
+                                Margin="0,0,0,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="20"/>
+                            </Border.StrokeShape>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto"
+                                  RowDefinitions="Auto,Auto,Auto"
+                                  ColumnSpacing="10"
+                                  RowSpacing="2"
+                                  Padding="0">
+
+                                <!-- Checkbox -->
+                                <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="0"
+                                        Text="{Binding CheckboxIcon}"
+                                        TextColor="#c16149"
+                                        FontSize="18"
+                                        BackgroundColor="White"
+                                        CornerRadius="20"
+                                        WidthRequest="38"
+                                        HeightRequest="38"
+                                        Padding="0"
+                                        Clicked="ToggleComplete"
+                                        VerticalOptions="Center"
+                                        BorderColor="#c16149"
+                                        BorderWidth="1.5"/>
+
+                                <!-- Title/Detail area -->
+                                <VerticalStackLayout Grid.Row="0" Grid.RowSpan="3" Grid.Column="1" Spacing="4">
+                                    <Label Text="{Binding Title}"
+                                           FontSize="15"
+                                           FontAttributes="Bold"
+                                           FontFamily="Georgia"
+                                           TextColor="#3D3157"
+                                           LineBreakMode="TailTruncation"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="{Binding Details}"
+                                           FontSize="13"
+                                           FontFamily="Georgia"
+                                           TextColor="#7066A0"
+                                           Opacity="1"
+                                           LineBreakMode="TailTruncation"
+                                           IsVisible="{Binding Details, Converter={StaticResource StringNotEmpty}}"
+                                           VerticalOptions="Center"/>
+
+                                    <Label Text="{Binding DeadlineText}"
+                                           FontSize="12"
+                                           FontFamily="Georgia"
+                                           TextColor="#c16149"
+                                           FontAttributes="Italic"
+                                           IsVisible="{Binding HasDeadline}"
+                                           Margin="0,2,0,0"/>
+                                </VerticalStackLayout>
+
+                                <!-- Edit Button -->
+                                <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="2"
+                                        Text="✏️"
+                                        TextColor="#c16149"
+                                        BackgroundColor="Transparent"
+                                        FontSize="15"
+                                        WidthRequest="34"
+                                        HeightRequest="34"
+                                        Padding="0"
+                                        Clicked="EditTaskClicked"
+                                        VerticalOptions="Center"/>
+
+                                <!-- Delete -->
+                                <Button Grid.Row="0" Grid.RowSpan="3" Grid.Column="3"
+                                        Text="X"
+                                        TextColor="#9B89CC"
+                                        BackgroundColor="Transparent"
+                                        FontSize="15"
+                                        FontAttributes="Bold"
+                                        WidthRequest="34"
+                                        HeightRequest="34"
+                                        Padding="0"
+                                        Clicked="DeleteToDoItem"
+                                        VerticalOptions="Center"/>
+
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+            </CollectionView>
+        </Grid>
+
+        <!-- FLOATING PLUS BUTTON -->
+        <Button x:Name="FloatingAddBtn"
+                Text="+"
+                TextColor="White"
+                BackgroundColor="#c16149"
+                FontSize="32"
+                FontAttributes="Bold"
+                WidthRequest="60"
+                HeightRequest="60"
+                Padding="0"
+                CornerRadius="30"
+                HorizontalOptions="End"
+                VerticalOptions="End"
+                Margin="0,0,20,20"
+                Clicked="OpenAddModal"/>
+
+        <!-- MODAL OVERLAY (Backdrop) -->
+        <BoxView x:Name="ModalBackdrop"
+                 Grid.Row="0"
+                 Color="#000000"
+                 Opacity="0.5"
+                 IsVisible="False">
+            <BoxView.GestureRecognizers>
+                <TapGestureRecognizer Tapped="CloseModal"/>
+            </BoxView.GestureRecognizers>
+        </BoxView>
+
+        <!-- MODAL FRAME -->
+        <Border x:Name="ModalFrame"
+               BackgroundColor="White"
+               Stroke="#c16149"
+               StrokeThickness="2"
+               Margin="20"
+               Padding="20"
+               VerticalOptions="Center"
+               HorizontalOptions="Fill"
+               IsVisible="False">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="24"/>
+            </Border.StrokeShape>
+
+            <VerticalStackLayout Spacing="10">
+
+                <!-- Header -->
+                <HorizontalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="★"
+                           FontSize="13"
+                           TextColor="#c16149" />
+                    <Label x:Name="ModalTitle"
+                           Text="NEW TASK"
+                           FontSize="11"
+                           FontAttributes="Bold"
+                           FontFamily="Georgia"
+                           TextColor="#c16149"/>
+                    <Label Text="★"
+                           FontSize="13"
+                           TextColor="#c16149" />
+                </HorizontalStackLayout>
+
+                <!-- Title Entry -->
+                <Border BackgroundColor="#F7F3FF" Padding="4,0"
+                        StrokeThickness="1" Stroke="#EDE8FF">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Task title..."
+                           PlaceholderColor="#BDB0DE"
+                           TextColor="#3D3157"
+                           FontSize="15"
+                           FontFamily="Georgia"
+                           Keyboard="Text"
+                           ReturnType="Next"
+                           MaxLength="50"
+                           BackgroundColor="Transparent"/>
+                </Border>
+
+                <!-- Details Editor -->
+                <Border BackgroundColor="#F7F3FF" Padding="4,4"
+                        StrokeThickness="1" Stroke="#EDE8FF">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="14"/>
+                    </Border.StrokeShape>
+                    <Editor x:Name="DetailsEditor"
+                            Placeholder="Details (optional)..."
+                            PlaceholderColor="#BDB0DE"
+                            TextColor="#3D3157"
+                            FontSize="14"
+                            FontFamily="Georgia"
+                            MaxLength="240"
+                            Keyboard="Text"
+                            HeightRequest="72"
+                            BackgroundColor="Transparent"/>
+                </Border>
+
+
+                <!-- Action Buttons -->
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+                    <Button x:Name="AddBtn"
+                            Grid.Column="0"
+                            Text="Add Task"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontFamily="Georgia"
+                            FontSize="14"
+                            BackgroundColor="#c16149"
+                            CornerRadius="14"
+                            HeightRequest="46"
+                            IsVisible="True"
+                            Clicked="AddToDoItem"/>
+
+                    <Button x:Name="EditBtn"
+                            Grid.Column="0"
+                            Text="Save Changes"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontFamily="Georgia"
+                            FontSize="14"
+                            BackgroundColor="#e9a96e"
+                            CornerRadius="14"
+                            HeightRequest="46"
+                            IsVisible="False"
+                            Clicked="EditToDoItem"/>
+
+                    <Button x:Name="CancelBtn"
+                            Grid.Column="1"
+                            Text="Cancel"
+                            TextColor="#c16149"
+                            FontAttributes="Bold"
+                            FontFamily="Georgia"
+                            FontSize="13"
+                            BackgroundColor="#f5e6d3"
+                            CornerRadius="14"
+                            HeightRequest="46"
+                            WidthRequest="110"
+                            IsVisible="False"
+                            Clicked="CancelEdit"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </Border>
+
+    </Grid>
+</ContentPage>

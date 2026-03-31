@@ -2,8 +2,28 @@
 
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="ToDo2.ProfilePage">
-    <ContentPage.Content>
-        
-    </ContentPage.Content>
+             x:Class="ToDo2.ProfilePage"
+             BackgroundColor="#F7F3FF">
+    <ScrollView>
+        <VerticalStackLayout Padding="40" Spacing="20" VerticalOptions="Center">
+
+            <!-- Profile Image -->
+            <Image Source="cat3.png"
+                   HeightRequest="200"
+                   WidthRequest="200"
+                   HorizontalOptions="Center"
+                   Margin="0,40,0,20"/>
+
+            <!-- Sign Out Button -->
+            <Button Text="Sign Out"
+                    BackgroundColor="#c16149"
+                    TextColor="#e9d5a0"
+                    CornerRadius="6"
+                    HeightRequest="50"
+                    FontSize="16"
+                    Margin="0,20,0,0"
+                    Clicked="OnSignOutClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

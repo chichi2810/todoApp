@@ -3,30 +3,41 @@
     x:Class="ToDo2.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:ToDo2"
-    Title="ToDo2">
+    xmlns:local="clr-namespace:ToDo2">
 
+    <!-- Login page -->
     <ShellContent
         Route="LoginPage"
         Shell.NavBarIsVisible="False"
-        ContentTemplate="{DataTemplate local:LoginPage}"/>
-    
+        ContentTemplate="{DataTemplate local:LoginPage}" />
+
+    <!-- Signup page -->
     <ShellContent
         Route="SignupPage"
         Shell.NavBarIsVisible="False"
-        ContentTemplate="{DataTemplate local:SignupPage}"/>
-    
-     <TabBar Route="MainApp">
-         <Tab Title="ToDo">
-             <ShellContent ContentTemplate="{DataTemplate local:MainPage}"/>
-         </Tab>
-         <Tab Title="Completed">
-             <ShellContent ContentTemplate="{DataTemplate local:CompletedPage}"/>
-         </Tab>
-         <Tab Title="Profile">
-             <ShellContent ContentTemplate="{DataTemplate local:ProfilePage}"/>
-         </Tab>
-         
-     </TabBar>
+        ContentTemplate="{DataTemplate local:SignupPage}" />
+
+    <!-- Main app: Shell TabBar (do not use TabbedPage inside ShellContent — it crashes) -->
+    <TabBar Route="MainTabs">
+        <ShellContent
+            Title="To do"
+            Icon="checklist.svg"
+            Route="ToDoTab"
+            Shell.NavBarIsVisible="False"
+            ContentTemplate="{DataTemplate local:ToDoPage}" />
+        <ShellContent
+            Title="Completed"
+            Icon="checkmark_circle.svg"
+            Route="CompletedTab"
+            Shell.NavBarIsVisible="False"
+            ContentTemplate="{DataTemplate local:CompletedPage}" />
+        <ShellContent
+            Title="Profile"
+            Icon="person.svg"
+            Route="ProfileTab"
+            Shell.NavBarIsVisible="False"
+            ContentTemplate="{DataTemplate local:ProfilePage}" />
+    </TabBar>
 
 </Shell>
+

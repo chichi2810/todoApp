@@ -43,7 +43,7 @@
                     HeightRequest="50"
                     FontSize="16"
                     Margin="0,8,0,0"
-                    Clicked="OnSignInCLicked"></Button>
+                    Clicked="OnSignInClicked"></Button>
             
             <!--Sign Up Button-->
             <Button Text="Sign up"
